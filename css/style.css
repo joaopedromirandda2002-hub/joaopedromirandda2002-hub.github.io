@@ -200,7 +200,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 }
 .work-play svg{width:17px;fill:var(--ink);margin-left:3px}
 .work:hover .work-play,.work:focus-visible .work-play{opacity:1;transform:scale(1)}
-.work-title{font-family:var(--serif);font-size:clamp(20px,1.7vw,25px);line-height:1.05;margin:0;padding:0 6px}
+.work-text{padding:0 6px}
+.work-title{font-family:var(--serif);font-size:clamp(22px,1.8vw,27px);line-height:1.05;margin:0}
+.work-concept{font-size:13.5px;line-height:1.35;color:var(--muted);margin:4px 0 0}
 .work-progress{position:absolute;left:0;bottom:0;height:3px;width:100%;z-index:3;background:var(--paper);transform-origin:0;transform:scaleX(0)}
 .work.playing .work-progress{animation:wprog 6s linear infinite}
 @keyframes wprog{to{transform:scaleX(1)}}
@@ -506,7 +508,9 @@ body{transition:background-color .45s var(--ease),color .45s var(--ease)}
 @media (max-width:560px){
   .works{grid-template-columns:repeat(2,1fr);gap:10px}
   .work{padding:7px 7px 12px}
-  .work-title{font-size:18px;padding:0 4px}
+  .work-text{padding:0 4px}
+  .work-title{font-size:19px}
+  .work-concept{font-size:12.5px}
   .bento{grid-template-columns:1fr}
   .tile-big,.tile-wide{grid-column:auto}
   .tile{min-height:180px}

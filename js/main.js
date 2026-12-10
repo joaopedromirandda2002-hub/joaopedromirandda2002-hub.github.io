@@ -10,66 +10,87 @@ const WA_NUMBER = '5512997319910';
 // cores do site, usadas em rodízio nos cards e no player
 const COLORS = ['var(--wine)', 'var(--sky)', 'var(--pista)', 'var(--gold)', 'var(--ube)', 'var(--clay)'];
 
+// o que cada vídeo é: nome do formato + conceito (curto para os cards, completo para o topo e o player)
+const TYPES = {
+  reels:   { name: 'Reels',            short: 'Vídeo vertical curto, feito para prender.',
+             long: 'Vídeo vertical de até um minuto e pouco: gancho nos primeiros segundos, cortes no ritmo da fala e legenda que acompanha cada palavra.' },
+  motion:  { name: 'Motion design',    short: 'Texto, forma e imagem em movimento.',
+             long: 'Animação de textos, formas e imagens para explicar uma ideia ou dar identidade ao vídeo, sem depender de filmagem.' },
+  motion3d:{ name: 'Motion 3D',        short: 'Cenas montadas em 3D, com câmera livre.',
+             long: 'Cenas construídas em 3D, com a câmera passeando por lugares e objetos de um jeito que a filmagem não alcança.' },
+  edit:    { name: 'Edit',             short: 'Edição no ritmo da música.',
+             long: 'Vídeo montado em cima da batida da música, com transições, efeitos e cortes sincronizados para chamar atenção.' },
+  cortes:  { name: 'Cortes',           short: 'O melhor trecho de um vídeo longo.',
+             long: 'Trechos tirados de jogos, lives e vídeos longos, reeditados em vertical com títulos e ritmo próprio para circular sozinhos.' },
+  podcast: { name: 'Corte de podcast', short: 'O melhor momento de uma conversa.',
+             long: 'O momento mais forte de um podcast, entrevista ou programa, em vertical, com legenda em destaque e imagens que ilustram a fala.' },
+  campanha:{ name: 'Vídeo de campanha', short: 'Mensagem direta para a campanha.',
+             long: 'Peça para campanha política ou institucional: mensagem curta, número ou chamada em destaque e a identidade da candidatura.' },
+  evento:  { name: 'Cobertura de evento', short: 'O clima do evento em segundos.',
+             long: 'Captação e edição de bastidores: o clima do evento resumido em poucos segundos, pronto para postar no mesmo dia.' },
+};
+const T = w => TYPES[w.type];
+
 // wide: true = vídeo horizontal ou quadrado (o player se ajusta ao formato)
 const WORKS = [
-  { id: '22anos', title: '22 anos na cidade', client: 'COC São José', dur: 34.1,
+  { id: '22anos', type: 'motion3d', title: '22 anos na cidade', client: 'COC São José', dur: 34.1,
     desc: 'Aniversário da escola contado com uma maquete 3D low-poly da cidade: câmera sobrevoando, contador animado e a fachada da escola surgindo no fim.',
     tags: ['Motion 3D', 'Tipografia animada', 'Sound design'] },
-  { id: 'renan', title: 'Renan virou democrata?', client: 'Renan Santos', dur: 60.3,
+  { id: 'renan', type: 'motion', title: 'Renan virou democrata?', client: 'Renan Santos', dur: 60.3,
     desc: 'Explicativo em motion com colagem de manchetes, recortes e tipografia de impacto, no ritmo da narração.',
     tags: ['Motion design', 'Colagem', 'Narração'] },
-  { id: 'fernanda-charretes', title: 'Libertamos os cavalos', client: 'Fernanda Schmitt', dur: 142.6,
+  { id: 'fernanda-charretes', type: 'reels', title: 'Libertamos os cavalos', client: 'Fernanda Schmitt', dur: 142.6,
     desc: 'Resposta sobre o fim das charretes, gravada ao ar livre, com título de impacto e legenda palavra a palavra.',
     tags: ['Reels', 'Opinião', 'Legenda animada'] },
-  { id: 'matriculas', title: 'Matrículas 2027', client: 'COC São José', dur: 17.4,
+  { id: 'matriculas', type: 'motion', title: 'Matrículas 2027', client: 'COC São José', dur: 17.4,
     desc: 'Campanha de matrículas 100% animada: formas, tipografia e transições na identidade da escola.',
     tags: ['Motion design', 'Campanha'] },
-  { id: 'futebol-pilhado', title: 'Quebra-pau ao vivo: Pilhado x Mauro', client: 'Corte de programa', dur: 64.5,
+  { id: 'futebol-pilhado', type: 'podcast', title: 'Quebra-pau ao vivo: Pilhado x Mauro', client: 'Corte de programa', dur: 64.5,
     desc: 'Corte de programa esportivo em tela dividida, com manchete fixa, lance inserido no meio da discussão e legenda em destaque.',
     tags: ['Corte', 'Tela dividida', 'Legendas'] },
-  { id: 'fernanda-guto', title: 'Collab com Guto', client: 'Fernanda Schmitt', dur: 58.4,
+  { id: 'fernanda-guto', type: 'reels', title: 'Collab com Guto', client: 'Fernanda Schmitt', dur: 58.4,
     desc: 'Collab em formato de lista: as propostas aparecem uma a uma, com título animado a cada ponto.',
     tags: ['Reels', 'Collab', 'Títulos animados'] },
-  { id: 'jm-social', title: 'Estratégia, constância, conteúdo', client: 'Projeto autoral', dur: 63.0,
+  { id: 'jm-social', type: 'motion', title: 'Estratégia, constância, conteúdo', client: 'Projeto autoral', dur: 63.0,
     desc: 'Apresentação do meu trabalho de social media em motion: interfaces em 3D preto e branco, tipografia e transições contínuas.',
     tags: ['Motion design', '3D', 'Autoral'] },
-  { id: 'jm-pop', title: 'Edit pop', client: 'Projeto autoral', dur: 11.4, wide: true,
+  { id: 'jm-pop', type: 'edit', title: 'Edit pop', client: 'Projeto autoral', dur: 11.4, wide: true,
     desc: 'Peça quadrada em motion com estética pop, cores fortes e transições rápidas.',
     tags: ['Edit', 'After Effects'] },
-  { id: 'ninguem-p1', title: 'O que ninguém te conta · Parte 1', client: 'COC São José', dur: 21.1,
+  { id: 'ninguem-p1', type: 'reels', title: 'O que ninguém te conta · Parte 1', client: 'COC São José', dur: 21.1,
     desc: 'O episódio que abriu a série de depoimentos da escola.',
     tags: ['Série', 'Depoimento'] },
-  { id: 'fernanda-cowboy', title: 'De chapéu de cowboy', client: 'Fernanda Schmitt', dur: 113.4,
+  { id: 'fernanda-cowboy', type: 'reels', title: 'De chapéu de cowboy', client: 'Fernanda Schmitt', dur: 113.4,
     desc: 'Fala direta para a câmera, com cortes no ritmo da fala e legenda palavra a palavra.',
     tags: ['Reels', 'Legenda animada'] },
-  { id: 'jm-futebol', title: 'Edit de futebol', client: 'Projeto autoral', dur: 29.0, wide: true,
+  { id: 'jm-futebol', type: 'edit', title: 'Edit de futebol', client: 'Projeto autoral', dur: 29.0, wide: true,
     desc: 'Edit horizontal com tipografia, lances de jogo e transições no ritmo da música.',
     tags: ['Edit', 'Futebol', '16:9'] },
-  { id: 'sabrina', title: 'Sabrina Carpenter · Espresso', client: 'Edit', dur: 27.1,
+  { id: 'sabrina', type: 'podcast', title: 'Sabrina Carpenter · Espresso', client: 'Edit', dur: 27.1,
     desc: 'Trecho de entrevista com legenda animada palavra a palavra e inserts que ilustram a fala.',
     tags: ['Legenda animada', 'Inserts'] },
-  { id: 'fernanda-master', title: 'Caso Banco Master', client: 'Fernanda Schmitt', dur: 174.4,
+  { id: 'fernanda-master', type: 'reels', title: 'Caso Banco Master', client: 'Fernanda Schmitt', dur: 174.4,
     desc: 'Vídeo de opinião sobre o caso Banco Master, com inserts de imagens e legendas.',
     tags: ['Reels', 'Opinião', 'Inserts'] },
-  { id: 'antes-depois', title: 'Antes e depois', client: 'Corte de futebol', dur: 31.2,
+  { id: 'antes-depois', type: 'cortes', title: 'Antes e depois', client: 'Corte de futebol', dur: 31.2,
     desc: 'Corte vertical em formato antes e depois, com títulos grandes e imagens inseridas a cada virada.',
     tags: ['Corte', 'Futebol', 'Títulos'] },
-  { id: 'jm-motion', title: 'Do bruto ao viral', client: 'Projeto autoral', dur: 36.5,
+  { id: 'jm-motion', type: 'motion', title: 'Do bruto ao viral', client: 'Projeto autoral', dur: 36.5,
     desc: 'Meu cartão de visita em 36 segundos: colagem, botões em neon e claquete, tudo animado no ritmo da trilha.',
     tags: ['Motion design', 'Colagem', 'Autoral'] },
-  { id: 'fernanda-euvoto', title: 'Eu voto 14', client: 'Fernanda Schmitt', dur: 24.4, wide: true,
+  { id: 'fernanda-euvoto', type: 'campanha', title: 'Eu voto 14', client: 'Fernanda Schmitt', dur: 24.4, wide: true,
     desc: 'Vídeo de campanha com o número da candidata e imagens de rua do dia de mobilização.',
     tags: ['Campanha', 'Rua'] },
-  { id: 'fernanda-drogas', title: 'Missão: combate às drogas', client: 'Fernanda Schmitt', dur: 105.7,
+  { id: 'fernanda-drogas', type: 'reels', title: 'Missão: combate às drogas', client: 'Fernanda Schmitt', dur: 105.7,
     desc: 'Resposta a um comentário de seguidor, com o comentário na tela e legendas de impacto.',
     tags: ['Reels', 'Resposta a comentário'] },
-  { id: 'sglow', title: 'Edit com VFX', client: 'Edit', dur: 13.3, wide: true,
+  { id: 'sglow', type: 'edit', title: 'Edit com VFX', client: 'Edit', dur: 13.3, wide: true,
     desc: 'Edit curta em formato quadrado, com efeitos visuais e transições.',
     tags: ['VFX', 'Edit'] },
-  { id: 'fernanda-mec', title: 'MEC e a saúde pública', client: 'Fernanda Schmitt', dur: 182.8,
+  { id: 'fernanda-mec', type: 'reels', title: 'MEC e a saúde pública', client: 'Fernanda Schmitt', dur: 182.8,
     desc: 'Opinião sobre a nova política de EaD, com print da notícia na tela e legendas.',
     tags: ['Reels', 'Opinião'] },
-  { id: 'ozone', title: 'Bastidores Ozone y Life', client: 'Ozone y Life', dur: 13.5,
+  { id: 'ozone', type: 'evento', title: 'Bastidores Ozone y Life', client: 'Ozone y Life', dur: 13.5,
     desc: 'Bastidores do 6º Encontro Internacional de Ozonioterapia, onde fui filmmaker e cuidei da divulgação.',
     tags: ['Evento', 'Filmmaker'] },
 ];
@@ -93,12 +114,12 @@ setTimeout(markLoaded, 900);
 // cada destaque pinta o topo com uma cor e mostra uma palavra gigante ao fundo
 const SHOW = [
 // tone: cor usada no modo all black (fundo preto, detalhes coloridos)
-  { id: 'renan',              word: 'Motion', bg: '#7a1f2e', fg: '#f6efe6', tone: '#e0566b' },
-  { id: '22anos',             word: '3D',     bg: '#9dc0e0', fg: '#14202b', tone: '#9dc0e0' },
-  { id: 'fernanda-charretes', word: 'Reels',  bg: '#a9bd73', fg: '#1a2010', tone: '#a9bd73' },
-  { id: 'sabrina',            word: 'Edit',   bg: '#e6b545', fg: '#2a1c05', tone: '#e6b545' },
-  { id: 'futebol-pilhado',    word: 'Cortes', bg: '#4d3192', fg: '#f1ecff', tone: '#9b7cf2' },
-  { id: 'jm-social',          word: 'Social', bg: '#1d1b19', fg: '#f3eee6', tone: '#f1ede6' },
+  { id: 'fernanda-charretes', word: 'Reels',   bg: '#7a1f2e', fg: '#f6efe6', tone: '#e0566b' },
+  { id: 'renan',              word: 'Motion',  bg: '#9dc0e0', fg: '#14202b', tone: '#9dc0e0' },
+  { id: '22anos',             word: '3D',      bg: '#a9bd73', fg: '#1a2010', tone: '#a9bd73' },
+  { id: 'sabrina',            word: 'Podcast', bg: '#e6b545', fg: '#2a1c05', tone: '#e6b545' },
+  { id: 'antes-depois',       word: 'Cortes',  bg: '#4d3192', fg: '#f1ecff', tone: '#9b7cf2' },
+  { id: 'jm-pop',             word: 'Edit',    bg: '#1d1b19', fg: '#f3eee6', tone: '#f1ede6' },
 ];
 const SHOW_MS = 7000;
 const show = $('#inicio');
@@ -111,7 +132,7 @@ let si = 0, showTimer = 0, showVisible = true, swapTimer = 0;
 $('#showTotal').textContent = pad2(SHOW.length);
 $('#showThumbs').innerHTML = SHOW.map((s, i) => {
   const w = WORKS.find(x => x.id === s.id);
-  return `<button class="thumb" role="tab" type="button" data-i="${i}" aria-label="${w.title}" aria-selected="false"><img src="${media(s.id).poster}" alt="" width="46" height="46"></button>`;
+  return `<button class="thumb" role="tab" type="button" data-i="${i}" aria-label="${T(w).name}" aria-selected="false"><img src="${media(s.id).poster}" alt="" width="46" height="46"></button>`;
 }).join('');
 show.style.setProperty('--dur', `${SHOW_MS}ms`);
 
@@ -124,8 +145,8 @@ function applyShow() {
   $('#showWord').textContent = s.word;
   $('#showN').textContent = pad2(si + 1);
   $('#showBig').textContent = pad2(si + 1);
-  $('#showName').textContent = w.title;
-  $('#showDesc').textContent = w.desc;
+  $('#showName').textContent = T(w).name;
+  $('#showDesc').textContent = T(w).long;
   $('#showDur').textContent = fmt(w.dur);
   showVideo.poster = m.poster;
   showVideo.src = m.prev;
@@ -162,7 +183,7 @@ function renderWorks() {
   worksEl.innerHTML = WORKS.map((w, i) => {
     const m = media(w.id);
     return `
-    <button class="work" data-id="${w.id}" data-i="${i}" style="--c:${COLORS[i % COLORS.length]}" aria-label="Assistir: ${w.title}">
+    <button class="work" data-id="${w.id}" data-i="${i}" style="--c:${COLORS[i % COLORS.length]}" aria-label="Assistir: ${T(w).name}">
       <div class="work-media">
         <img src="${m.poster}" alt="" loading="lazy" decoding="async" width="540" height="960">
         <video muted loop playsinline preload="none" data-src="${m.prev}"></video>
@@ -170,7 +191,10 @@ function renderWorks() {
         <span class="work-play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></span>
         <span class="work-progress"></span>
       </div>
-      <p class="work-title">${w.title}</p>
+      <div class="work-text">
+        <p class="work-title">${T(w).name}</p>
+        <p class="work-concept">${T(w).short}</p>
+      </div>
     </button>`;
   }).join('');
 }
@@ -270,10 +294,10 @@ function load(dir) {
   vVideo.play().catch(() => { muted = true; vVideo.muted = true; vVideo.play().catch(() => {}); syncMute(); });
   $('#viewerBg').style.backgroundImage = `url(${m.poster})`;
   $('#vCount').textContent = `${String(idx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
-  $('#vTitle').textContent = w.title;
-  $('#vDesc').textContent = w.desc;
+  $('#vTitle').textContent = T(w).name;
+  $('#vDesc').textContent = T(w).long;
   $('#vTags').innerHTML = w.tags.map(t => `<span>${t}</span>`).join('');
-  $('#vCta').href = waLink(`Olá, João! Vi o vídeo "${w.title}" no seu portfólio e quero um vídeo assim.`);
+  $('#vCta').href = waLink(`Olá, João! Vi o exemplo de ${T(w).name} ("${w.title}") no seu portfólio e quero um vídeo assim.`);
   syncMute();
   if (location.hash.startsWith('#v=')) history.replaceState({ viewer: true }, '', `#v=${w.id}`);
   // pré-carrega o próximo
