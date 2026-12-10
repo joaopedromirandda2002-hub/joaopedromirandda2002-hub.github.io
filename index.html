@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>João Miranda · Editor de vídeo e motion design</title>
 <meta name="description" content="Editor de vídeo e motion designer em São José dos Campos. Reels, motion, legendas e social media para escolas, marcas e figuras públicas. Pacotes mensais e nota fiscal (MEI).">
-<meta name="theme-color" content="#0b0b0c">
+<meta name="theme-color" content="#f3eee6">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="João Miranda · Editor de vídeo e motion design">
@@ -17,39 +17,35 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"João Miranda · Edição de vídeo","description":"Edição de vídeo, motion design e social media","areaServed":"Brasil","address":{"@type":"PostalAddress","addressLocality":"São José dos Campos","addressRegion":"SP","addressCountry":"BR"},"telephone":"+55-12-99731-9910","sameAs":["https://www.instagram.com/joao_mirandda/"]}
 </script>
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><span class="cursor-label">Play</span></span></div>
 
-<!-- barra de progresso no topo (playhead) -->
-<div class="scrub" aria-hidden="true"><span class="scrub-fill"></span></div>
 
 <header class="nav" id="nav">
   <a href="#inicio" class="logo" aria-label="João Miranda, início">
     <span class="logo-mark">JM</span><span class="logo-name">João Miranda</span>
   </a>
   <nav class="nav-links" aria-label="Seções">
-    <a href="#trabalhos">Trabalhos</a>
+    <a href="#trabalhos">Exemplos</a>
     <a href="#servicos">Serviços</a>
     <a href="#ferramentas">Ferramentas</a>
     <a href="#pacotes">Pacotes</a>
     <a href="#sobre">Sobre</a>
     <a href="#faq">Dúvidas</a>
   </nav>
-  <a href="#contato" class="nav-cta magnetic"><span class="live-dot"></span>Agenda aberta</a>
+  <a href="#contato" class="nav-cta"><span class="live-dot"></span>Pedir orçamento</a>
   <button class="nav-burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
 </header>
 
 <div class="mobile-menu" id="mobileMenu" hidden>
-  <a href="#trabalhos">Trabalhos</a>
+  <a href="#trabalhos">Exemplos</a>
   <a href="#servicos">Serviços</a>
-    <a href="#ferramentas">Ferramentas</a>
+  <a href="#ferramentas">Ferramentas</a>
   <a href="#pacotes">Pacotes</a>
   <a href="#sobre">Sobre</a>
   <a href="#faq">Dúvidas</a>
@@ -58,68 +54,77 @@
 
 <main>
 
-<!-- ===================== HERO ===================== -->
-<section class="hero" id="inicio">
-  <div class="hero-copy">
-    <p class="eyebrow"><span class="rec">REC</span> Editor de vídeo &amp; motion design · São José dos Campos, SP</p>
-    <h1 class="hero-title" aria-label="Do bruto ao viral.">
-      <span class="line"><span class="word">Do</span> <span class="word">bruto</span></span>
-      <span class="line"><span class="word">ao</span> <span class="word grad">viral.</span></span>
-    </h1>
-    <p class="hero-sub">Reels, motion design e social media para escolas, marcas e figuras públicas. Gancho nos primeiros segundos, ritmo até o fim e entrega pronta para postar.</p>
-    <div class="hero-actions">
-      <a href="#trabalhos" class="btn btn-light magnetic">Ver trabalhos <span aria-hidden="true">↓</span></a>
-      <a href="https://wa.me/5512997319910?text=Ol%C3%A1%2C%20Jo%C3%A3o!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento." class="btn btn-ghost magnetic" target="_blank" rel="noopener">Orçamento no WhatsApp</a>
+<!-- ===================== VITRINE (topo) ===================== -->
+<section class="show" id="inicio" aria-label="Destaques">
+  <p class="show-word" id="showWord" aria-hidden="true">MOTION</p>
+
+  <div class="show-copy">
+    <p class="show-kicker">João Miranda · editor de vídeo &amp; motion design</p>
+    <h1 class="show-title">Do bruto<br><em>ao viral.</em></h1>
+    <div class="show-item" id="showItem" aria-live="polite">
+      <p class="show-n"><span id="showN">01</span> / <span id="showTotal">06</span> · <span id="showDur">1:00</span></p>
+      <p class="show-name" id="showName">Renan virou democrata?</p>
+      <p class="show-desc" id="showDesc"></p>
     </div>
-    <ul class="hero-badges">
-      <li><b id="videoCount">20</b> vídeos nesta página</li>
-      <li><b>PT · EN · ES</b> edição em 3 idiomas</li>
-      <li><b>MEI</b> emito nota fiscal</li>
+    <div class="show-actions">
+      <button class="btn btn-solid" id="showPlay" type="button"><span aria-hidden="true">▶</span> Assistir com som</button>
+      <a href="#trabalhos" class="btn btn-line">Ver todos</a>
+    </div>
+  </div>
+
+  <button class="show-phone" id="showPhone" type="button" aria-label="Assistir com som">
+    <video id="showVideo" muted loop playsinline autoplay preload="metadata"></video>
+  </button>
+
+  <div class="show-right">
+    <p class="show-big" id="showBig" aria-hidden="true">01</p>
+    <ul class="show-side" aria-label="Em números">
+      <li><b id="videoCount">20</b><span>vídeos no portfólio</span></li>
+      <li><b>PT · EN · ES</b><span>edição em 3 idiomas</span></li>
+      <li><b>MEI</b><span>emito nota fiscal</span></li>
     </ul>
   </div>
 
-  <div class="hero-stage" aria-label="Destaques em vídeo">
-    <button class="phone phone-1" data-open="22anos" aria-label="Assistir: 22 anos na cidade">
-      <video muted loop playsinline autoplay preload="metadata" poster="media/poster/22anos.webp" src="media/p/22anos.mp4"></video>
-    </button>
-    <button class="phone phone-2" data-open="renan" aria-label="Assistir: Renan virou democrata?">
-      <video muted loop playsinline autoplay preload="metadata" poster="media/poster/renan.webp" src="media/p/renan.mp4"></video>
-    </button>
-    <button class="phone phone-3" data-open="jm-motion" aria-label="Assistir: Do bruto ao viral">
-      <video muted loop playsinline autoplay preload="metadata" poster="media/poster/jm-motion.webp" src="media/p/jm-motion.mp4"></video>
-    </button>
-    <span class="stage-hint">clique para assistir com som</span>
-  </div>
+  <div class="show-thumbs" id="showThumbs" role="tablist" aria-label="Escolher destaque"></div>
+  <div class="show-bar" aria-hidden="true"><span></span></div>
 </section>
-
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Reels</span><i>✦</i><span>Shorts</span><i>✦</i><span>TikTok</span><i>✦</i><span>Motion design</span><i>✦</i><span>Legendas animadas</span><i>✦</i><span>Sound design</span><i>✦</i><span>Cortes</span><i>✦</i><span>Stories</span><i>✦</i><span>3D</span><i>✦</i>
-    <span>Reels</span><i>✦</i><span>Shorts</span><i>✦</i><span>TikTok</span><i>✦</i><span>Motion design</span><i>✦</i><span>Legendas animadas</span><i>✦</i><span>Sound design</span><i>✦</i><span>Cortes</span><i>✦</i><span>Stories</span><i>✦</i><span>3D</span><i>✦</i>
-  </div>
-</div>
 
 <!-- ===================== TRABALHOS ===================== -->
 <section class="section" id="trabalhos">
   <div class="section-head">
-    <p class="seq">SEQ 01 · Exemplos</p>
-    <h2 class="h2 reveal">Alguns <span class="grad">exemplos</span></h2>
+    <p class="seq">Exemplos</p>
+    <h2 class="h2 reveal">Alguns <em>exemplos</em></h2>
     <p class="lead reveal">Passe o mouse para ver a prévia e clique para assistir com som. No celular, deslize para cima e para baixo, como no Reels.</p>
   </div>
   <div class="works" id="works"></div>
+</section>
+
+<!-- ===================== MANIFESTO ===================== -->
+<section class="statement" aria-label="Meu jeito de editar">
+  <div class="st-marquee" aria-hidden="true">
+    <div class="st-track">
+      <span>Do bruto ao viral</span><i></i><span>Reels</span><i></i><span>Motion</span><i></i><span>Legendas</span><i></i>
+      <span>Do bruto ao viral</span><i></i><span>Reels</span><i></i><span>Motion</span><i></i><span>Legendas</span><i></i>
+    </div>
+  </div>
+  <div class="st-body">
+    <p class="st-k">Meu jeito de editar</p>
+    <p class="st-quote reveal">Um bom vídeo não nasce pronto. Ele sai de minutos de bruto, de cortes no tempo certo e de cuidado com cada segundo.</p>
+    <p class="st-side reveal">Reels, motion design e social media para escolas, marcas e figuras públicas. Gancho nos primeiros segundos, ritmo até o fim e entrega pronta para postar.</p>
+  </div>
 </section>
 
 <!-- ===================== BRUTO → EDITADO ===================== -->
 <section class="section raw" id="bruto">
   <div class="raw-grid">
     <div class="raw-copy">
-      <p class="seq">SEQ 02 · Processo</p>
-      <h2 class="h2 reveal">Como eu<br>trabalho</h2>
+      <p class="seq">Processo</p>
+      <h2 class="h2 reveal">Como eu <em>trabalho</em></h2>
       <p class="lead reveal">O primeiro episódio de <em>O que ninguém te conta</em> começou com <b>12 tomadas</b> gravadas no celular, somando <b>1 min 10 s</b> de material. No ar, ficou com <b>21 segundos</b>.</p>
       <div class="raw-stats reveal">
         <div><span class="big" data-count="12">12</span><span>tomadas</span></div>
         <div><span class="big">1:10</span><span>de bruto</span></div>
-        <div><span class="big accent">0:21</span><span>no ar</span></div>
+        <div><span class="big">0:21</span><span>no ar</span></div>
       </div>
       <div class="raw-strip" id="rawStrip" aria-hidden="true"></div>
     </div>
@@ -148,37 +153,37 @@
 <!-- ===================== SERVIÇOS ===================== -->
 <section class="section" id="servicos">
   <div class="section-head">
-    <p class="seq">SEQ 03 · Serviços</p>
-    <h2 class="h2 reveal">O que eu faço</h2>
+    <p class="seq">Serviços</p>
+    <h2 class="h2 reveal">O que eu <em>faço</em></h2>
   </div>
   <div class="bento">
-    <article class="tile tile-big reveal" data-tilt>
+    <article class="tile tile-big reveal">
       <span class="tile-i">01</span>
       <h3>Reels, Shorts e TikTok</h3>
       <p>Edição vertical com gancho forte, cortes no ritmo da fala e legendas que acompanham cada palavra.</p>
       <video class="tile-bg" muted loop playsinline preload="none" data-src="media/p/ninguem-p1.mp4" poster="media/poster/ninguem-p1.webp"></video>
     </article>
-    <article class="tile reveal" data-tilt>
+    <article class="tile reveal">
       <span class="tile-i">02</span>
       <h3>Motion design</h3>
       <p>Vinhetas, explicativos, tipografia animada e cenas em 3D, no After Effects ou feitos em código.</p>
     </article>
-    <article class="tile reveal" data-tilt>
+    <article class="tile reveal">
       <span class="tile-i">03</span>
       <h3>Social media completo</h3>
       <p>Pauta, calendário, gravação, edição e postagem. Você cuida do negócio, eu cuido do perfil.</p>
     </article>
-    <article class="tile reveal" data-tilt>
+    <article class="tile reveal">
       <span class="tile-i">04</span>
       <h3>Cortes de podcast e live</h3>
       <p>Encontro os melhores trechos e transformo em vídeos curtos com legenda e enquadramento vertical.</p>
     </article>
-    <article class="tile reveal" data-tilt>
+    <article class="tile reveal">
       <span class="tile-i">05</span>
       <h3>Áudio e legendas</h3>
       <p>Limpeza de ruído, voz tratada, trilha e efeitos sonoros. Legendas em português, inglês e espanhol.</p>
     </article>
-    <article class="tile tile-wide reveal" data-tilt>
+    <article class="tile tile-wide reveal">
       <span class="tile-i">06</span>
       <h3>Captação em São José dos Campos e região</h3>
       <p>Gravo eventos, depoimentos e bastidores com celular e estabilizador, já pensando na edição.</p>
@@ -190,37 +195,37 @@
 <!-- ===================== FERRAMENTAS ===================== -->
 <section class="section" id="ferramentas">
   <div class="section-head">
-    <p class="seq">SEQ 04 · Ferramentas</p>
-    <h2 class="h2 reveal">Com o que <span class="grad">eu trabalho</span></h2>
+    <p class="seq">Ferramentas</p>
+    <h2 class="h2 reveal">Com o que <em>eu trabalho</em></h2>
     <p class="lead reveal">Apps de edição, design, gestão de redes e inteligência artificial que uso no dia a dia.</p>
   </div>
   <div class="tgroups">
-    <article class="tgroup reveal" style="--accent:var(--c-orange)">
+    <article class="tgroup reveal">
       <header class="tgroup-h"><span class="tgroup-i">01</span><h3>Social media</h3><span class="tgroup-n">16</span></header>
       <ul class="tool-grid" role="list">
         <li class="tool" style="--b:#E4405F"><span class="tool-box"><i style="--src:url(/media/logos/instagram.svg)"></i></span><span class="tool-n">Instagram</span></li>
-        <li class="tool" style="--b:#ffffff"><span class="tool-box"><i style="--src:url(/media/logos/tiktok.svg)"></i></span><span class="tool-n">TikTok</span></li>
+        <li class="tool" style="--b:#171513"><span class="tool-box"><i style="--src:url(/media/logos/tiktok.svg)"></i></span><span class="tool-n">TikTok</span></li>
         <li class="tool" style="--b:#FF0000"><span class="tool-box"><i style="--src:url(/media/logos/youtube.svg)"></i></span><span class="tool-n">YouTube</span></li>
         <li class="tool" style="--b:#1877F2"><span class="tool-box"><i style="--src:url(/media/logos/facebook.svg)"></i></span><span class="tool-n">Facebook</span></li>
-        <li class="tool" style="--b:#ffffff"><span class="tool-box"><i style="--src:url(/media/logos/x.svg)"></i></span><span class="tool-n">X</span></li>
+        <li class="tool" style="--b:#171513"><span class="tool-box"><i style="--src:url(/media/logos/x.svg)"></i></span><span class="tool-n">X</span></li>
         <li class="tool" style="--b:#25D366"><span class="tool-box"><i style="--src:url(/media/logos/whatsapp.svg)"></i></span><span class="tool-n">WhatsApp</span></li>
         <li class="tool" style="--b:#2D8CFF"><span class="tool-box"><i style="--src:url(/media/logos/linkedin.svg)"></i></span><span class="tool-n">LinkedIn</span></li>
         <li class="tool" style="--b:#E60023"><span class="tool-box"><i style="--src:url(/media/logos/pinterest.svg)"></i></span><span class="tool-n">Pinterest</span></li>
-        <li class="tool" style="--b:#ffffff"><span class="tool-box"><i style="--src:url(/media/logos/threads.svg)"></i></span><span class="tool-n">Threads</span></li>
+        <li class="tool" style="--b:#171513"><span class="tool-box"><i style="--src:url(/media/logos/threads.svg)"></i></span><span class="tool-n">Threads</span></li>
         <li class="tool" style="--b:#2D7FF9"><span class="tool-box"><i style="--src:url(/media/logos/meta.svg)"></i></span><span class="tool-n">Meta Ads</span></li>
         <li class="tool" style="--b:#F9AB00"><span class="tool-box"><i style="--src:url(/media/logos/googleanalytics.svg)"></i></span><span class="tool-n">Google Analytics</span></li>
-        <li class="tool" style="--b:#ffffff"><span class="tool-box"><i style="--src:url(/media/logos/notion.svg)"></i></span><span class="tool-n">Notion</span></li>
+        <li class="tool" style="--b:#171513"><span class="tool-box"><i style="--src:url(/media/logos/notion.svg)"></i></span><span class="tool-n">Notion</span></li>
         <li class="tool" style="--b:#2D8CFF"><span class="tool-box"><i style="--src:url(/media/logos/trello.svg)"></i></span><span class="tool-n">Trello</span></li>
-        <li class="tool" style="--b:#ffffff"><span class="tool-box"><i style="--src:url(/media/logos/buffer.svg)"></i></span><span class="tool-n">Buffer</span></li>
-        <li class="tool" style="--b:#ffffff"><span class="tool-box"><i style="--src:url(/media/logos/hootsuite.svg)"></i></span><span class="tool-n">Hootsuite</span></li>
+        <li class="tool" style="--b:#171513"><span class="tool-box"><i style="--src:url(/media/logos/buffer.svg)"></i></span><span class="tool-n">Buffer</span></li>
+        <li class="tool" style="--b:#171513"><span class="tool-box"><i style="--src:url(/media/logos/hootsuite.svg)"></i></span><span class="tool-n">Hootsuite</span></li>
         <li class="tool" style="--b:#43E660"><span class="tool-box"><i style="--src:url(/media/logos/linktree.svg)"></i></span><span class="tool-n">Linktree</span></li>
       </ul>
       <ul class="tskills" role="list"><li>Planejamento de conteúdo e calendário editorial</li><li>Gestão de perfis de figuras públicas e empresas</li><li>Social media em campanhas políticas</li><li>Roteiros de vídeo e ganchos que prendem</li><li>Anúncios pagos no Meta Ads</li><li>Análise de métricas e relatórios</li><li>Trends e conteúdo viral</li><li>Cobertura de eventos em tempo real</li><li>Resposta a comentários e direct</li></ul>
     </article>
-    <article class="tgroup reveal" style="--accent:var(--c-blue)">
+    <article class="tgroup reveal">
       <header class="tgroup-h"><span class="tgroup-i">02</span><h3>Edição de vídeo e Adobe</h3><span class="tgroup-n">9</span></header>
       <ul class="tool-grid" role="list">
-        <li class="tool" style="--b:#ffffff"><span class="tool-box"><i style="--src:url(/media/logos/capcut.svg)"></i></span><span class="tool-n">CapCut</span></li>
+        <li class="tool" style="--b:#171513"><span class="tool-box"><i style="--src:url(/media/logos/capcut.svg)"></i></span><span class="tool-n">CapCut</span></li>
         <li class="tool" style="--b:#9999FF"><span class="tool-box adobe" style="background:#00005B">Pr</span><span class="tool-n">Premiere Pro</span></li>
         <li class="tool" style="--b:#9999FF"><span class="tool-box adobe" style="background:#00005B">Ae</span><span class="tool-n">After Effects</span></li>
         <li class="tool" style="--b:#00E4BB"><span class="tool-box adobe" style="background:#00005B">Au</span><span class="tool-n">Audition</span></li>
@@ -232,7 +237,7 @@
       </ul>
       <ul class="tskills" role="list"><li>Reels, Shorts e TikTok com alta retenção</li><li>Legendas animadas palavra por palavra</li><li>Cortes de podcast e lives</li><li>Motion graphics e títulos animados</li><li>VFX, tracking e composição</li><li>Color grading e correção de cor</li><li>Transições criativas e efeitos de edit</li><li>Tratamento de áudio, trilha e sound design</li><li>Remoção de fundo e rotoscopia</li><li>Edição para YouTube e anúncios</li></ul>
     </article>
-    <article class="tgroup reveal" style="--accent:var(--c-lime)">
+    <article class="tgroup reveal">
       <header class="tgroup-h"><span class="tgroup-i">03</span><h3>Design</h3><span class="tgroup-n">4</span></header>
       <ul class="tool-grid" role="list">
         <li class="tool" style="--b:#00C4CC"><span class="tool-box"><i style="--src:url(/media/logos/canva.svg)"></i></span><span class="tool-n">Canva</span></li>
@@ -242,15 +247,15 @@
       </ul>
       <ul class="tskills" role="list"><li>Identidade visual e logotipos</li><li>Posts e carrosséis para Instagram</li><li>Thumbnails e capas de vídeo</li><li>Banners e peças para campanhas</li><li>Apresentações e materiais de eventos</li><li>Vetorização e tratamento de imagem</li></ul>
     </article>
-    <article class="tgroup reveal" style="--accent:var(--c-violet)">
+    <article class="tgroup reveal">
       <header class="tgroup-h"><span class="tgroup-i">04</span><h3>Inteligência artificial</h3><span class="tgroup-n">7</span></header>
       <ul class="tool-grid" role="list">
         <li class="tool" style="--b:#D97757"><span class="tool-box"><i style="--src:url(/media/logos/claude.svg)"></i></span><span class="tool-n">Claude Code</span></li>
-        <li class="tool" style="--b:#ffffff"><span class="tool-box"><i style="--src:url(/media/logos/openai.svg)"></i></span><span class="tool-n">ChatGPT</span></li>
+        <li class="tool" style="--b:#171513"><span class="tool-box"><i style="--src:url(/media/logos/openai.svg)"></i></span><span class="tool-n">ChatGPT</span></li>
         <li class="tool" style="--b:#8E75FF"><span class="tool-box"><i style="--src:url(/media/logos/googlegemini.svg)"></i></span><span class="tool-n">Gemini</span></li>
-        <li class="tool" style="--b:#ffffff"><span class="tool-box"><i style="--src:url(/media/logos/grok.svg)"></i></span><span class="tool-n">Grok</span></li>
+        <li class="tool" style="--b:#171513"><span class="tool-box"><i style="--src:url(/media/logos/grok.svg)"></i></span><span class="tool-n">Grok</span></li>
         <li class="tool" style="--b:#4D6BFE"><span class="tool-box"><i style="--src:url(/media/logos/deepseek.svg)"></i></span><span class="tool-n">DeepSeek</span></li>
-        <li class="tool" style="--b:#ffffff"><span class="tool-box"><i style="--src:url(/media/logos/midjourney.svg)"></i></span><span class="tool-n">Midjourney</span></li>
+        <li class="tool" style="--b:#171513"><span class="tool-box"><i style="--src:url(/media/logos/midjourney.svg)"></i></span><span class="tool-n">Midjourney</span></li>
         <li class="tool" style="--b:#22B8CD"><span class="tool-box"><i style="--src:url(/media/logos/perplexity.svg)"></i></span><span class="tool-n">Perplexity</span></li>
       </ul>
       <ul class="tskills" role="list"><li>Sites e landing pages com Claude Code</li><li>Automação de tarefas e fluxos de trabalho</li><li>Roteiros, copy e prompts avançados</li><li>Imagens e vídeos gerados por IA</li><li>Animação com IA (Grok e outros)</li><li>Transcrição, legendas e dublagem com IA</li><li>Pesquisa e análise rápida de dados</li></ul>
@@ -261,12 +266,12 @@
 <!-- ===================== PACOTES ===================== -->
 <section class="section" id="pacotes">
   <div class="section-head">
-    <p class="seq">SEQ 05 · Pacotes</p>
-    <h2 class="h2 reveal">Escolha o ritmo do seu perfil</h2>
+    <p class="seq">Pacotes</p>
+    <h2 class="h2 reveal">Escolha o ritmo <em>do seu perfil</em></h2>
     <p class="lead reveal">Valores sob consulta: monto o orçamento conforme a quantidade de vídeos e o prazo. Sou <b>MEI e emito nota fiscal</b>.</p>
   </div>
   <div class="plans">
-    <article class="plan reveal" data-tilt>
+    <article class="plan reveal">
       <p class="plan-k">Avulso</p>
       <h3>Um vídeo, do jeito certo</h3>
       <ul>
@@ -275,9 +280,9 @@
         <li>Rodada de ajustes inclusa</li>
         <li>Arquivo pronto para postar</li>
       </ul>
-      <a class="btn btn-ghost magnetic" data-plan="Avulso" href="#contato">Pedir orçamento</a>
+      <a class="btn btn-ghost" data-plan="Avulso" href="#contato">Pedir orçamento</a>
     </article>
-    <article class="plan plan-hot reveal" data-tilt>
+    <article class="plan plan-hot reveal">
       <span class="plan-flag">Mais pedido</span>
       <p class="plan-k">Mensal</p>
       <h3>Constância sem dor de cabeça</h3>
@@ -287,9 +292,9 @@
         <li>Legendas, capas e motion simples</li>
         <li>Prioridade na fila de entrega</li>
       </ul>
-      <a class="btn btn-light magnetic" data-plan="Mensal" href="#contato">Pedir orçamento</a>
+      <a class="btn btn-light" data-plan="Mensal" href="#contato">Pedir orçamento</a>
     </article>
-    <article class="plan reveal" data-tilt>
+    <article class="plan reveal">
       <p class="plan-k">Social media completo</p>
       <h3>Eu cuido do perfil inteiro</h3>
       <ul>
@@ -298,20 +303,20 @@
         <li>Gravação em São José dos Campos e região</li>
         <li>Relatório mensal de resultados</li>
       </ul>
-      <a class="btn btn-ghost magnetic" data-plan="Social media completo" href="#contato">Pedir orçamento</a>
+      <a class="btn btn-ghost" data-plan="Social media completo" href="#contato">Pedir orçamento</a>
     </article>
   </div>
 </section>
 
 <!-- ===================== SOBRE ===================== -->
 <section class="section about" id="sobre">
-  <div class="about-photo reveal" data-tilt>
+  <div class="about-photo reveal">
     <img src="media/img/joao.webp" alt="João Miranda com câmera e crachá de evento" width="720" height="962" loading="lazy">
     <span class="about-tc">TC 00:00:24:00</span>
   </div>
   <div class="about-copy">
-    <p class="seq">SEQ 06 · Sobre</p>
-    <h2 class="h2 reveal">Oi, eu sou o João.</h2>
+    <p class="seq">Sobre</p>
+    <h2 class="h2 reveal">Oi, eu sou <em>o João.</em></h2>
     <p class="reveal">Sou editor de vídeo e motion designer em São José dos Campos. Desde 2024 faço conteúdo para redes sociais: Reels para campanhas políticas, vídeos de eventos, edits esportivos e, hoje, o social media de uma escola, do roteiro à postagem.</p>
     <p class="reveal">Trabalho com Premiere, After Effects e CapCut, e também crio motion em código e uso IA para limpar áudio, transcrever e legendar mais rápido. Edito em português, inglês e espanhol.</p>
     <ul class="facts reveal">
@@ -326,8 +331,8 @@
 <!-- ===================== FAQ ===================== -->
 <section class="section" id="faq">
   <div class="section-head">
-    <p class="seq">SEQ 07 · Dúvidas</p>
-    <h2 class="h2 reveal">Perguntas frequentes</h2>
+    <p class="seq">Dúvidas</p>
+    <h2 class="h2 reveal">Perguntas <em>frequentes</em></h2>
   </div>
   <div class="faq">
     <details class="reveal"><summary>Qual é o prazo de entrega?</summary><p>Depende da quantidade e da complexidade. Vídeos avulsos costumam sair em poucos dias; nos pacotes mensais, combinamos um calendário fixo. O prazo fica definido no orçamento.</p></details>
@@ -342,8 +347,8 @@
 <!-- ===================== CONTATO ===================== -->
 <section class="section contact" id="contato">
   <div class="contact-head">
-    <p class="seq">SEQ 08 · Contato</p>
-    <h2 class="contact-title reveal">Bora editar o seu <span class="accent">próximo vídeo?</span></h2>
+    <p class="seq">Contato</p>
+    <h2 class="contact-title reveal">Bora editar o seu <em>próximo vídeo?</em></h2>
   </div>
   <div class="contact-grid">
     <form class="builder reveal" id="builder" novalidate>
@@ -379,7 +384,7 @@
       </fieldset>
       <label class="field"><span>Seu nome</span><input type="text" name="nome" autocomplete="name" placeholder="Como posso te chamar?"></label>
       <label class="field"><span>Conte um pouco do projeto</span><textarea name="msg" rows="3" placeholder="Ex.: perfil de uma clínica, 2 vídeos por semana"></textarea></label>
-      <button type="submit" class="btn btn-accent btn-block magnetic">Enviar no WhatsApp <span aria-hidden="true">↗</span></button>
+      <button type="submit" class="btn btn-accent btn-block">Enviar no WhatsApp <span aria-hidden="true">↗</span></button>
       <p class="builder-note">Abre o WhatsApp com a mensagem pronta. Nada é enviado antes de você tocar em enviar.</p>
     </form>
 
@@ -394,15 +399,13 @@
 </main>
 
 <footer class="footer">
-  <p class="footer-big" aria-hidden="true">JOÃO MIRANDA</p>
+  <p class="footer-big" aria-hidden="true">João Miranda</p>
   <div class="footer-row">
     <span>© <span id="year">2026</span> João Miranda · Edição de vídeo · MEI</span>
     <a href="#inicio">Voltar ao topo ↑</a>
   </div>
 </footer>
 
-<!-- timecode fixo, estilo ilha de edição -->
-<div class="timecode" aria-hidden="true"><span class="tc-dot"></span><span id="tc">00:00:00:00</span></div>
 
 <!-- botão flutuante de WhatsApp -->
 <a class="wa-float" href="https://wa.me/5512997319910?text=Ol%C3%A1%2C%20Jo%C3%A3o!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">

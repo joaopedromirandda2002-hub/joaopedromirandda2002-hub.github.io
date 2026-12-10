@@ -8,7 +8,7 @@
 const WA_NUMBER = '5512997319910';
 
 // cores do site, usadas em rodízio nos cards e no player
-const COLORS = ['var(--c-orange)', 'var(--c-pink)', 'var(--c-lime)', 'var(--c-blue)', 'var(--c-yellow)', 'var(--c-violet)'];
+const COLORS = ['var(--wine)', 'var(--sky)', 'var(--pista)', 'var(--gold)', 'var(--ube)', 'var(--clay)'];
 
 // wide: true = vídeo horizontal ou quadrado (o player se ajusta ao formato)
 const WORKS = [
@@ -89,6 +89,70 @@ const markLoaded = () => document.body.classList.add('loaded');
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(markLoaded);
 setTimeout(markLoaded, 900);
 
+/* ---------------- vitrine do topo ---------------- */
+// cada destaque pinta o topo com uma cor e mostra uma palavra gigante ao fundo
+const SHOW = [
+  { id: 'renan',              word: 'Motion', bg: '#7a1f2e', fg: '#f6efe6' },
+  { id: '22anos',             word: '3D',     bg: '#9dc0e0', fg: '#14202b' },
+  { id: 'fernanda-charretes', word: 'Reels',  bg: '#a9bd73', fg: '#1a2010' },
+  { id: 'sabrina',            word: 'Edit',   bg: '#e6b545', fg: '#2a1c05' },
+  { id: 'futebol-pilhado',    word: 'Cortes', bg: '#4d3192', fg: '#f1ecff' },
+  { id: 'jm-social',          word: 'Social', bg: '#1d1b19', fg: '#f3eee6' },
+];
+const SHOW_MS = 7000;
+const show = $('#inicio');
+const showVideo = $('#showVideo');
+const themeMeta = $('meta[name="theme-color"]');
+const pad2 = n => String(n).padStart(2, '0');
+let si = 0, showTimer = 0, showVisible = true, swapTimer = 0;
+
+$('#showTotal').textContent = pad2(SHOW.length);
+$('#showThumbs').innerHTML = SHOW.map((s, i) => {
+  const w = WORKS.find(x => x.id === s.id);
+  return `<button class="thumb" role="tab" type="button" data-i="${i}" aria-label="${w.title}" aria-selected="false"><img src="${media(s.id).poster}" alt="" width="46" height="46"></button>`;
+}).join('');
+show.style.setProperty('--dur', `${SHOW_MS}ms`);
+
+function applyShow() {
+  const s = SHOW[si], w = WORKS.find(x => x.id === s.id), m = media(s.id);
+  show.style.setProperty('--bg', s.bg);
+  show.style.setProperty('--fg', s.fg);
+  themeMeta.content = s.bg;
+  $('#showWord').textContent = s.word;
+  $('#showN').textContent = pad2(si + 1);
+  $('#showBig').textContent = pad2(si + 1);
+  $('#showName').textContent = w.title;
+  $('#showDesc').textContent = w.desc;
+  $('#showDur').textContent = fmt(w.dur);
+  showVideo.poster = m.poster;
+  showVideo.src = m.prev;
+  if (showVisible && viewer.hidden) showVideo.play().catch(() => {});
+  $$('.thumb').forEach((t, k) => t.setAttribute('aria-selected', k === si));
+  show.classList.remove('swap');
+  restartShowTimer();
+}
+function setShow(i, instant = false) {
+  si = (i + SHOW.length) % SHOW.length;
+  clearTimeout(swapTimer);
+  if (instant || reduced) return applyShow();
+  show.classList.add('swap');
+  swapTimer = setTimeout(applyShow, 380);
+}
+function restartShowTimer() {
+  clearTimeout(showTimer);
+  show.classList.remove('timing');
+  if (reduced || !showVisible || !viewer.hidden) return;
+  void show.offsetWidth;
+  show.classList.add('timing');
+  showTimer = setTimeout(() => setShow(si + 1), SHOW_MS);
+}
+$('#showThumbs').addEventListener('click', e => {
+  const t = e.target.closest('.thumb');
+  if (t) setShow(+t.dataset.i);
+});
+$('#showPhone').addEventListener('click', () => openViewer(SHOW[si].id));
+$('#showPlay').addEventListener('click', () => openViewer(SHOW[si].id));
+
 /* ---------------- grid de trabalhos ---------------- */
 const worksEl = $('#works');
 function renderWorks() {
@@ -168,6 +232,8 @@ function openViewer(id, fromHero = false) {
   document.documentElement.style.overflow = 'hidden';
   $$('.work.playing').forEach(stopPreview);
   pauseBackground(true);
+  clearTimeout(showTimer);
+  show.classList.remove('timing');
   load(0);
   history.pushState({ viewer: true }, '', `#v=${list[idx].id}`);
   $('#vClose').focus({ preventScroll: true });
@@ -182,6 +248,7 @@ function closeViewer(fromPop = false) {
   cancelAnimationFrame(rafId);
   document.documentElement.style.overflow = '';
   pauseBackground(false);
+  restartShowTimer();
   if (!fromPop && location.hash.startsWith('#v=')) history.back();
   lastFocus?.focus?.({ preventScroll: true });
 }
@@ -200,7 +267,6 @@ function load(dir) {
   vVideo.play().catch(() => { muted = true; vVideo.muted = true; vVideo.play().catch(() => {}); syncMute(); });
   $('#viewerBg').style.backgroundImage = `url(${m.poster})`;
   $('#vCount').textContent = `${String(idx + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}`;
-  viewer.style.setProperty('--accent', COLORS[WORKS.indexOf(w) % COLORS.length]);
   $('#vTitle').textContent = w.title;
   $('#vDesc').textContent = w.desc;
   $('#vTags').innerHTML = w.tags.map(t => `<span>${t}</span>`).join('');
@@ -274,6 +340,14 @@ viewer.addEventListener('touchend', e => {
   }
 });
 
+/* liga a vitrine (depende do player já criado) */
+setShow(0, true);
+new IntersectionObserver(([en]) => {
+  showVisible = en.isIntersecting;
+  if (showVisible && viewer.hidden) { showVideo.play().catch(() => {}); restartShowTimer(); }
+  else { showVideo.pause(); clearTimeout(showTimer); show.classList.remove('timing'); }
+}, { threshold: 0.25 }).observe(show);
+
 /* abre direto se o link tiver #v=id (dá pra mandar o link de um vídeo) */
 if (location.hash.startsWith('#v=')) {
   const id = location.hash.slice(3);
@@ -285,7 +359,7 @@ if (location.hash.startsWith('#v=')) {
 
 /* pausa vídeos de fundo enquanto o player está aberto */
 function pauseBackground(pause) {
-  $$('.hero-stage video, .tile-bg, #rawVideo').forEach(v => {
+  $$('#showVideo, .tile-bg, #rawVideo').forEach(v => {
     if (pause) { v.dataset.wasPlaying = !v.paused; v.pause(); }
     else if (v.dataset.wasPlaying === 'true') v.play().catch(() => {});
   });
@@ -361,22 +435,12 @@ $$('[data-count]').forEach(el => countIO.observe(el));
 
 /* ---------------- nav, progresso e timecode ---------------- */
 const nav = $('#nav');
-const scrubFill = $('.scrub-fill');
-const tcEl = $('#tc');
-const TOTAL = WORKS.reduce((s, w) => s + w.dur, 0); // a página "dura" o mesmo que todos os vídeos juntos
 let lastY = scrollY, ticking = false;
 const sections = $$('main section[id]');
 const navLinks = $$('.nav-links a');
 
 function onScroll() {
   const y = scrollY;
-  const max = document.documentElement.scrollHeight - innerHeight;
-  const p = max > 0 ? y / max : 0;
-  scrubFill.style.transform = `scaleX(${p})`;
-  const t = p * TOTAL, f = Math.floor((t % 1) * 30);
-  const hh = Math.floor(t / 3600), mm = Math.floor(t / 60) % 60, ss = Math.floor(t) % 60;
-  tcEl.parentElement.classList.toggle('on', y > innerHeight * 0.7);
-  tcEl.textContent = [hh, mm, ss, f].map(n => String(n).padStart(2, '0')).join(':');
   nav.classList.toggle('hide', y > lastY && y > 300 && mobileMenu.hidden);
   lastY = y;
   let cur = '';
@@ -430,62 +494,3 @@ builder.addEventListener('submit', e => {
   if (msg) lines.push(`• Sobre o projeto: ${msg}`);
   window.open(waLink(lines.join('\n')), '_blank', 'noopener');
 });
-
-/* ---------------- efeitos de ponteiro (só desktop) ---------------- */
-if (finePointer && !reduced) {
-  document.body.classList.add('has-cursor');
-  const cursor = $('.cursor'), dot = $('.cursor-dot'), ring = $('.cursor-ring');
-  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
-  const setState = t => {
-    if (!t || !t.closest) return;
-    cursor.classList.toggle('is-play', !!t.closest('.work, .phone'));
-    cursor.classList.toggle('is-link', !t.closest('.work, .phone') && !!t.closest('a, button, summary, input, textarea'));
-  };
-  addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    dot.style.transform = `translate(${mx}px,${my}px)`;
-    setState(e.target);
-  });
-  addEventListener('scroll', () => setState(document.elementFromPoint(mx, my)), { passive: true });
-  (function loop() {
-    rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
-    ring.style.transform = `translate(${rx}px,${ry}px)`;
-    requestAnimationFrame(loop);
-  })();
-  document.addEventListener('mouseleave', () => cursor.style.opacity = 0);
-  document.addEventListener('mouseenter', () => cursor.style.opacity = 1);
-
-  // botões magnéticos
-  $$('.magnetic').forEach(b => {
-    b.addEventListener('mousemove', e => {
-      const r = b.getBoundingClientRect();
-      b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px,${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
-    });
-    b.addEventListener('mouseleave', () => { b.style.transition = 'transform .5s cubic-bezier(.22,1,.36,1)'; b.style.transform = ''; setTimeout(() => b.style.transition = '', 500); });
-  });
-
-  // inclinação 3D + brilho que segue o mouse
-  $$('[data-tilt]').forEach(el => {
-    el.addEventListener('mousemove', e => {
-      const r = el.getBoundingClientRect();
-      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-      el.style.transform = `perspective(900px) rotateX(${(0.5 - py) * 5}deg) rotateY(${(px - 0.5) * 6}deg)`;
-      el.style.setProperty('--gx', `${px * 100}%`);
-      el.style.setProperty('--gy', `${py * 100}%`);
-    });
-    el.addEventListener('mouseleave', () => { el.style.transition = 'transform .6s cubic-bezier(.22,1,.36,1)'; el.style.transform = ''; setTimeout(() => el.style.transition = '', 600); });
-  });
-
-  // parallax dos celulares do topo
-  const stage = $('.hero-stage');
-  const phones = $$('.phone', stage);
-  addEventListener('mousemove', e => {
-    if (scrollY > innerHeight) return;
-    const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-    phones.forEach((p, i) => {
-      const k = [18, 30, 22][i];
-      p.style.setProperty('--mx', `${x * k}px`);
-      p.style.setProperty('--my', `${y * k}px`);
-    });
-  });
-}
