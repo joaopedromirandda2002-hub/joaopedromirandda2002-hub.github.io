@@ -155,7 +155,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 }
 .hero-title{
   font-family:var(--display);font-weight:600;letter-spacing:-.035em;line-height:.88;
-  font-size:clamp(52px, min(7.4vw, 13.5vh), 150px);margin:0 0 30px;word-spacing:.08em;
+  font-size:clamp(60px, min(9vw, 16vh), 170px);margin:0 0 30px;word-spacing:.08em;
 }
 .hero-title .line{display:block;overflow:hidden;padding-bottom:.06em}
 .hero-title .word{display:inline-block;transform:translateY(105%);transition:transform 1.1s var(--ease)}
@@ -481,7 +481,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   .tile{min-height:190px}
   .steps{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr}
-  .raw-strip{grid-template-columns:repeat(8,1fr)}
+  .raw-strip{grid-template-columns:repeat(6,1fr)}
   .raw-stats{gap:22px}
   .hero-actions .btn{flex:1 1 auto}
 }

@@ -22,45 +22,15 @@ const WORKS = [
   { id: 'renan', title: 'Renan virou democrata?', client: 'Renan Santos', cats: ['politica', 'motion'], dur: 60.3,
     desc: 'Explicativo em motion com colagem de manchetes, recortes e tipografia de impacto, no ritmo da narração.',
     tags: ['Motion design', 'Colagem', 'Narração'] },
-  { id: 'cinecoc', title: 'CineCOC 2026', client: 'COC São José', cats: ['escola'], dur: 41.9,
-    desc: 'O itinerário de cinema apresentado pela Prof.ª Juliana. 23 tomadas de celular viraram 42 segundos.',
-    tags: ['Reels', 'Entrevista', 'Legendas'] },
-  { id: 'natal', title: 'O Natal chegou', client: 'COC São José', cats: ['escola'], dur: 18.1,
-    desc: 'Reels de fim de ano com a árvore da escola, cortes curtos no ritmo da música e textos na tela.',
-    tags: ['Reels', 'Data sazonal'] },
-  { id: 'ninguem-p3', title: 'O que ninguém te conta · Parte 3', client: 'COC São José', cats: ['escola'], dur: 37.5,
-    desc: 'Série de depoimentos com gancho forte logo no início e legenda que acompanha cada palavra.',
-    tags: ['Série', 'Depoimento', 'Legenda animada'] },
   { id: 'matriculas', title: 'Matrículas 2027', client: 'COC São José', cats: ['escola', 'motion'], dur: 17.4,
     desc: 'Campanha de matrículas 100% animada: formas, tipografia e transições na identidade da escola.',
     tags: ['Motion design', 'Campanha'] },
-  { id: 'socioemocional', title: 'O ano inteiro em uma palavra', client: 'COC São José', cats: ['escola'], dur: 51.0,
-    desc: 'Projeto socioemocional: alunos resumem o ano em uma palavra, em uma montagem que vai crescendo até o fim.',
-    tags: ['Reels', 'Projeto pedagógico'] },
-  { id: 'enem', title: 'Boa prova, ENEM 2026', client: 'COC São José', cats: ['escola'], dur: 77.2,
-    desc: 'Mensagens de apoio para o segundo dia do ENEM, com títulos animados e legendas.',
-    tags: ['Reels', 'Data especial', 'Legendas'] },
-  { id: 'premiacao', title: 'Premiação das Olimpíadas', client: 'COC São José', cats: ['escola', 'eventos'], dur: 71.3,
-    desc: 'Cobertura da premiação com a fala do diretor Luiz Octávio. Voz tratada para tirar o ruído do pátio.',
-    tags: ['Evento', 'Áudio tratado', 'Legendas'] },
-  { id: 'ninguem-p2', title: 'O que ninguém te conta · Parte 2', client: 'COC São José', cats: ['escola'], dur: 34.3,
-    desc: 'Segundo episódio da série, com a Melissa. Começo rápido para segurar quem está rolando o feed.',
-    tags: ['Série', 'Depoimento'] },
-  { id: 'terceirao', title: 'Último dia do terceirão', client: 'COC São José', cats: ['escola', 'eventos'], dur: 60.1,
-    desc: 'O último dia de aula do 3º ano do ensino médio, contado em um minuto.',
-    tags: ['Evento', 'Reels'] },
-  { id: 'musica', title: 'Itinerário de música', client: 'COC São José', cats: ['escola'], dur: 58.2,
-    desc: 'A Prof.ª Neca apresenta o itinerário de música e inglês, com cortes no ritmo da fala.',
-    tags: ['Reels', 'Entrevista'] },
   { id: 'jm-social', title: 'Estratégia, constância, conteúdo', client: 'Projeto autoral', cats: ['motion'], dur: 63.0,
     desc: 'Apresentação do meu trabalho de social media em motion: interfaces em 3D preto e branco, tipografia e transições contínuas.',
     tags: ['Motion design', '3D', 'Autoral'] },
   { id: 'fernanda-master', title: 'Caso Banco Master', client: 'Fernanda Schmitt', cats: ['politica'], dur: 174.4,
     desc: 'Vídeo de opinião sobre o caso Banco Master, com inserts de imagens e legendas.',
     tags: ['Reels', 'Opinião', 'Inserts'] },
-  { id: 'futsal', title: 'Torneio de futsal', client: 'COC São José', cats: ['escola', 'eventos'], dur: 13.8,
-    desc: 'Story de divulgação do torneio de futsal, curto e direto.',
-    tags: ['Stories', 'Esporte'] },
   { id: 'ninguem-p1', title: 'O que ninguém te conta · Parte 1', client: 'COC São José', cats: ['escola'], dur: 21.1,
     desc: 'O episódio que abriu a série de depoimentos da escola.',
     tags: ['Série', 'Depoimento'] },
@@ -88,6 +58,7 @@ const waLink = text => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(tex
 const media = id => ({ full: `media/v/${id}.mp4`, prev: `media/p/${id}.mp4`, poster: `media/poster/${id}.webp` });
 
 document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('videoCount').textContent = WORKS.length;
 const markLoaded = () => document.body.classList.add('loaded');
 (document.fonts ? document.fonts.ready : Promise.resolve()).then(markLoaded);
 setTimeout(markLoaded, 900);
@@ -326,8 +297,8 @@ function pauseBackground(pause) {
 
 /* ---------------- bruto → editado ---------------- */
 const rawStrip = $('#rawStrip');
-const KEEP = [2, 5, 8, 11, 13, 15, 16, 18, 20, 22]; // tomadas que entraram no corte (ilustrativo)
-rawStrip.innerHTML = Array.from({ length: 23 }, (_, i) =>
+const KEEP = [1, 3, 5, 6, 8, 10, 11]; // tomadas que entraram no corte (ilustrativo)
+rawStrip.innerHTML = Array.from({ length: 12 }, (_, i) =>
   `<img src="media/bruto/b${String(i + 1).padStart(2, '0')}.webp" alt="" loading="lazy" style="transition-delay:${i * 30}ms"${KEEP.includes(i + 1) ? ' class="keep"' : ''}>`).join('');
 
 const rawVideo = $('#rawVideo');
@@ -340,7 +311,7 @@ function setRaw(mode) {
   toggle.classList.toggle('is-bruto', mode === 'bruto');
   rawPhone.classList.toggle('is-bruto', mode === 'bruto');
   rawStrip.classList.toggle('cut', mode === 'editado');
-  $('#rawLabel').textContent = mode === 'bruto' ? 'BRUTO · tomada 22 de 23' : 'EDITADO · 0:42';
+  $('#rawLabel').textContent = mode === 'bruto' ? 'BRUTO · tomada 6 de 12' : 'EDITADO · 0:21';
   rawVideo.src = rawVideo.dataset[mode];
   rawVideo.play().catch(() => {});
 }
