@@ -92,18 +92,20 @@ setTimeout(markLoaded, 900);
 /* ---------------- vitrine do topo ---------------- */
 // cada destaque pinta o topo com uma cor e mostra uma palavra gigante ao fundo
 const SHOW = [
-  { id: 'renan',              word: 'Motion', bg: '#7a1f2e', fg: '#f6efe6' },
-  { id: '22anos',             word: '3D',     bg: '#9dc0e0', fg: '#14202b' },
-  { id: 'fernanda-charretes', word: 'Reels',  bg: '#a9bd73', fg: '#1a2010' },
-  { id: 'sabrina',            word: 'Edit',   bg: '#e6b545', fg: '#2a1c05' },
-  { id: 'futebol-pilhado',    word: 'Cortes', bg: '#4d3192', fg: '#f1ecff' },
-  { id: 'jm-social',          word: 'Social', bg: '#1d1b19', fg: '#f3eee6' },
+// tone: cor usada no modo all black (fundo preto, detalhes coloridos)
+  { id: 'renan',              word: 'Motion', bg: '#7a1f2e', fg: '#f6efe6', tone: '#e0566b' },
+  { id: '22anos',             word: '3D',     bg: '#9dc0e0', fg: '#14202b', tone: '#9dc0e0' },
+  { id: 'fernanda-charretes', word: 'Reels',  bg: '#a9bd73', fg: '#1a2010', tone: '#a9bd73' },
+  { id: 'sabrina',            word: 'Edit',   bg: '#e6b545', fg: '#2a1c05', tone: '#e6b545' },
+  { id: 'futebol-pilhado',    word: 'Cortes', bg: '#4d3192', fg: '#f1ecff', tone: '#9b7cf2' },
+  { id: 'jm-social',          word: 'Social', bg: '#1d1b19', fg: '#f3eee6', tone: '#f1ede6' },
 ];
 const SHOW_MS = 7000;
 const show = $('#inicio');
 const showVideo = $('#showVideo');
 const themeMeta = $('meta[name="theme-color"]');
 const pad2 = n => String(n).padStart(2, '0');
+const isDark = () => document.documentElement.classList.contains('dark');
 let si = 0, showTimer = 0, showVisible = true, swapTimer = 0;
 
 $('#showTotal').textContent = pad2(SHOW.length);
@@ -117,7 +119,8 @@ function applyShow() {
   const s = SHOW[si], w = WORKS.find(x => x.id === s.id), m = media(s.id);
   show.style.setProperty('--bg', s.bg);
   show.style.setProperty('--fg', s.fg);
-  themeMeta.content = s.bg;
+  show.style.setProperty('--tone', s.tone);
+  themeMeta.content = isDark() ? '#000000' : s.bg;
   $('#showWord').textContent = s.word;
   $('#showN').textContent = pad2(si + 1);
   $('#showBig').textContent = pad2(si + 1);
@@ -494,3 +497,19 @@ builder.addEventListener('submit', e => {
   if (msg) lines.push(`• Sobre o projeto: ${msg}`);
   window.open(waLink(lines.join('\n')), '_blank', 'noopener');
 });
+
+/* ---------------- modo all black ---------------- */
+const themeBtn = $('#themeBtn');
+function syncThemeBtn() {
+  const d = isDark();
+  themeBtn.setAttribute('aria-pressed', d);
+  themeBtn.setAttribute('aria-label', d ? 'Voltar ao modo claro' : 'Ativar modo all black');
+  themeBtn.title = d ? 'Modo claro' : 'Modo all black';
+  themeMeta.content = d ? '#000000' : SHOW[si].bg;
+}
+themeBtn.addEventListener('click', () => {
+  const d = document.documentElement.classList.toggle('dark');
+  try { localStorage.setItem('tema', d ? 'dark' : 'light'); } catch (e) {}
+  syncThemeBtn();
+});
+syncThemeBtn();

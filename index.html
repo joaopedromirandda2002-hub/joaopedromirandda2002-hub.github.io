@@ -19,6 +19,7 @@
 <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script>/* aplica o modo escolhido antes de desenhar a página */try{if(localStorage.getItem('tema')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"João Miranda · Edição de vídeo","description":"Edição de vídeo, motion design e social media","areaServed":"Brasil","address":{"@type":"PostalAddress","addressLocality":"São José dos Campos","addressRegion":"SP","addressCountry":"BR"},"telephone":"+55-12-99731-9910","sameAs":["https://www.instagram.com/joao_mirandda/"]}
 </script>
@@ -38,8 +39,14 @@
     <a href="#sobre">Sobre</a>
     <a href="#faq">Dúvidas</a>
   </nav>
+  <div class="nav-right">
+  <button class="theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="Ativar modo all black" title="Modo all black">
+    <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+    <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+  </button>
   <a href="#contato" class="nav-cta"><span class="live-dot"></span>Pedir orçamento</a>
   <button class="nav-burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span></button>
+  </div>
 </header>
 
 <div class="mobile-menu" id="mobileMenu" hidden>
