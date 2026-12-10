@@ -469,13 +469,17 @@ if (finePointer && !reduced) {
   document.body.classList.add('has-cursor');
   const cursor = $('.cursor'), dot = $('.cursor-dot'), ring = $('.cursor-ring');
   let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+  const setState = t => {
+    if (!t || !t.closest) return;
+    cursor.classList.toggle('is-play', !!t.closest('.work, .phone'));
+    cursor.classList.toggle('is-link', !t.closest('.work, .phone') && !!t.closest('a, button, summary, input, textarea'));
+  };
   addEventListener('mousemove', e => {
     mx = e.clientX; my = e.clientY;
     dot.style.transform = `translate(${mx}px,${my}px)`;
-    const t = e.target;
-    cursor.classList.toggle('is-play', !!t.closest('.work, .phone'));
-    cursor.classList.toggle('is-link', !t.closest('.work, .phone') && !!t.closest('a, button, summary, input, textarea'));
+    setState(e.target);
   });
+  addEventListener('scroll', () => setState(document.elementFromPoint(mx, my)), { passive: true });
   (function loop() {
     rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
     ring.style.transform = `translate(${rx}px,${ry}px)`;
