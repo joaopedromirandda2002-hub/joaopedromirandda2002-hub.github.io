@@ -27,7 +27,7 @@
 <body>
 
 
-<header class="nav" id="nav">
+<header class="nav" id="nav" style="--read:0">
   <a href="#inicio" class="logo" aria-label="João Miranda, início">
     <span class="logo-mark">JM</span><span class="logo-name">João Miranda</span>
   </a>
@@ -109,13 +109,15 @@
           <p class="ex-concept" id="exConcept"></p>
         </div>
         <div class="ex-ctrl">
-          <button class="ex-arrow" id="exPrev" type="button" aria-label="Exemplo anterior">←</button>
-          <button class="ex-arrow" id="exNext" type="button" aria-label="Próximo exemplo">→</button>
           <button class="btn btn-light" id="exPlay" type="button"><span aria-hidden="true">▶</span> Assistir com som</button>
         </div>
-        <p class="ex-hint" aria-hidden="true">Role a página para passar os exemplos</p>
+        <p class="ex-hint" aria-hidden="true">Role a página, use as setas ou o teclado ← →</p>
       </div>
-      <div class="ex-window" id="exWindow"><div class="works" id="works"></div></div>
+      <div class="ex-stage" id="exStage">
+        <div class="ex-window" id="exWindow"><div class="works" id="works"></div></div>
+        <button class="ex-side ex-prev" id="exPrev" type="button" aria-label="Exemplo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="ex-side ex-next" id="exNext" type="button" aria-label="Próximo exemplo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
       <div class="ex-bar" aria-hidden="true"><span id="exBar"></span></div>
     </div>
   </div>
@@ -351,7 +353,7 @@
 </section>
 
 <!-- ===================== FAQ ===================== -->
-<section class="section" id="faq">
+<section class="section split" id="faq">
   <div class="section-head">
     <p class="seq">Dúvidas</p>
     <h2 class="h2 reveal">Perguntas <em>frequentes</em></h2>

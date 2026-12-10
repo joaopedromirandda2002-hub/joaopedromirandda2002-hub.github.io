@@ -245,6 +245,8 @@ function exSetActive(i, force = false) {
   $('#exConcept').textContent = T(w).long;
   $('#exDur').textContent = fmt(w.dur);
   exSec.style.setProperty('--c', COLORS[i % COLORS.length]);
+  exSec.classList.toggle('at-start', i === 0);
+  exSec.classList.toggle('at-end', i === EX_N - 1);
   exPlayActive();
 }
 function exProgress() {
@@ -265,8 +267,18 @@ function exUpdate() {
   exBar.style.transform = `scaleX(${f / (EX_N - 1)})`;
   exSetActive(Math.round(f));
 }
+/* coloca as setas nas bordas do vídeo em destaque */
+function exArrows() {
+  const stage = $('#exStage'), c = exCards[0], m = $('.work-media', c);
+  const top = exWin.offsetTop + c.offsetTop + m.offsetTop + m.offsetHeight / 2;
+  const left = exDesktop() ? exWin.offsetLeft + c.offsetLeft : (stage.clientWidth - c.offsetWidth) / 2;
+  stage.style.setProperty('--ay', `${top}px`);
+  stage.style.setProperty('--al', `${left}px`);
+  stage.style.setProperty('--ar', `${left + c.offsetWidth}px`);
+}
 function exLayout() {
   exStep = exCards[1].offsetLeft - exCards[0].offsetLeft;
+  exArrows();
   if (exDesktop()) {
     exScrollStep = Math.max(240, innerHeight * 0.36);
     exPin.style.height = `${innerHeight + (EX_N - 1) * exScrollStep}px`;
@@ -294,6 +306,12 @@ addEventListener('resize', () => exLayout());
 $('#exPrev').addEventListener('click', () => exGo(exIdx - 1));
 $('#exNext').addEventListener('click', () => exGo(exIdx + 1));
 $('#exPlay').addEventListener('click', () => openViewer(WORKS[exIdx].id));
+addEventListener('keydown', e => {
+  if (!exVisible || !viewer.hidden || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName)) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); exGo(exIdx + 1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); exGo(exIdx - 1); }
+});
 worksEl.addEventListener('click', e => {
   const c = e.target.closest('.work');
   if (!c) return;
@@ -544,6 +562,10 @@ function onScroll() {
   ticking = false;
 }
 addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
+addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  nav.style.setProperty('--read', max > 0 ? (scrollY / max).toFixed(4) : 0);
+}, { passive: true });
 
 /* menu mobile */
 const burger = $('.nav-burger');
