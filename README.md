@@ -8,7 +8,7 @@ Site estático (HTML, CSS e JS puros), publicado no GitHub Pages.
    - `media/v/meu-video.mp4` – vídeo completo, 720x1280
    - `media/p/meu-video.mp4` – prévia de 6 s, sem som, 360x640
    - `media/poster/meu-video.webp` – capa
-2. Em `js/main.js`, acrescente um item na lista `WORKS` (título, cliente, categorias, duração, descrição e tags). Se o vídeo for horizontal ou quadrado, coloque `wide: true` e gere os arquivos sem forçar 9:16 (por exemplo `scale=1280:1280:force_original_aspect_ratio=decrease`).
+2. Em `js/main.js`, acrescente um item na lista `WORKS` (título, cliente, duração, descrição e tags). Se o vídeo for horizontal ou quadrado, coloque `wide: true` e gere os arquivos sem forçar 9:16 (por exemplo `scale=1280:1280:force_original_aspect_ratio=decrease`).
 3. `git add . && git commit -m "novo vídeo" && git push` – o site atualiza em cerca de 1 minuto.
 
 Comandos de compressão usados (ffmpeg):
