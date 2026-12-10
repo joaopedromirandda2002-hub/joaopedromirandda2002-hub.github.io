@@ -27,7 +27,7 @@ const TYPES = {
   campanha:{ name: 'Vídeo de campanha', short: 'Mensagem direta para a campanha.',
              long: 'Peça para campanha política ou institucional: mensagem curta, número ou chamada em destaque e a identidade da candidatura.' },
   evento:  { name: 'Cobertura de evento', short: 'O clima do evento em segundos.',
-             long: 'Captação e edição de bastidores: o clima do evento resumido em poucos segundos, pronto para postar no mesmo dia.' },
+             long: 'Edição de bastidores: o clima do evento resumido em poucos segundos, pronto para postar no mesmo dia.' },
 };
 const T = w => TYPES[w.type];
 
@@ -91,8 +91,8 @@ const WORKS = [
     desc: 'Opinião sobre a nova política de EaD, com print da notícia na tela e legendas.',
     tags: ['Reels', 'Opinião'] },
   { id: 'ozone', type: 'evento', title: 'Bastidores Ozone y Life', client: 'Ozone y Life', dur: 13.5,
-    desc: 'Bastidores do 6º Encontro Internacional de Ozonioterapia, onde fui filmmaker e cuidei da divulgação.',
-    tags: ['Evento', 'Filmmaker'] },
+    desc: 'Bastidores do 6º Encontro Internacional de Ozonioterapia, editados para a divulgação do evento.',
+    tags: ['Evento', 'Bastidores'] },
 ];
 
 /* ---------------- utilidades ---------------- */
@@ -215,30 +215,91 @@ function stopPreview(card) {
   if (!v.paused) v.pause();
 }
 
-if (finePointer) {
-  worksEl.addEventListener('mouseover', e => {
-    const c = e.target.closest('.work');
-    if (c && !c.contains(e.relatedTarget)) startPreview(c);
-  });
-  worksEl.addEventListener('mouseout', e => {
-    const c = e.target.closest('.work');
-    if (c && !c.contains(e.relatedTarget)) stopPreview(c);
-  });
-} else if (!reduced) {
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(en => en.isIntersecting ? startPreview(en.target) : stopPreview(en.target));
-  }, { threshold: 0.75 });
-  $$('.work', worksEl).forEach(c => io.observe(c));
-}
+/* ---------------- galeria de exemplos ----------------
+   No computador a seção fica presa na tela e a rolagem da página
+   passa os vídeos para o lado. No celular vira carrossel de arrastar. */
+const exPin = $('#exPin');
+const exWin = $('#exWindow');
+const exBar = $('#exBar');
+const exSec = $('#trabalhos');
+const exCards = $$('.work', worksEl);
+const EX_N = exCards.length;
+const exDesktop = () => matchMedia('(min-width: 861px)').matches;
+let exIdx = -1, exStep = 0, exScrollStep = 0, exCur = 0, exTarget = 0, exRaf = 0, exVisible = false;
 
+$('#exTotal').textContent = String(EX_N).padStart(2, '0');
+
+function exPlayActive() {
+  exCards.forEach((c, k) => { if (k !== exIdx) stopPreview(c); });
+  const c = exCards[exIdx];
+  if (c && exVisible && viewer.hidden && !reduced) startPreview(c);
+}
+function exSetActive(i, force = false) {
+  i = Math.max(0, Math.min(EX_N - 1, i));
+  if (i === exIdx && !force) return;
+  exIdx = i;
+  exCards.forEach((c, k) => c.classList.toggle('active', k === i));
+  const w = WORKS[i];
+  $('#exN').textContent = String(i + 1).padStart(2, '0');
+  $('#exName').textContent = T(w).name;
+  $('#exConcept').textContent = T(w).long;
+  $('#exDur').textContent = fmt(w.dur);
+  exSec.style.setProperty('--c', COLORS[i % COLORS.length]);
+  exPlayActive();
+}
+function exProgress() {
+  const total = exPin.offsetHeight - innerHeight;
+  return total > 0 ? Math.min(1, Math.max(0, -exPin.getBoundingClientRect().top / total)) : 0;
+}
+function exTick() {
+  exCur += (exTarget - exCur) * (reduced ? 1 : 0.16);
+  if (Math.abs(exTarget - exCur) < 0.002) exCur = exTarget;
+  worksEl.style.transform = `translate3d(${-exCur * exStep}px,0,0)`;
+  exRaf = exCur !== exTarget ? requestAnimationFrame(exTick) : 0;
+}
+function exUpdate() {
+  if (!exDesktop()) return;
+  const f = exProgress() * (EX_N - 1);
+  exTarget = f;
+  if (!exRaf) exRaf = requestAnimationFrame(exTick);
+  exBar.style.transform = `scaleX(${f / (EX_N - 1)})`;
+  exSetActive(Math.round(f));
+}
+function exLayout() {
+  exStep = exCards[1].offsetLeft - exCards[0].offsetLeft;
+  if (exDesktop()) {
+    exScrollStep = Math.max(240, innerHeight * 0.36);
+    exPin.style.height = `${innerHeight + (EX_N - 1) * exScrollStep}px`;
+    exUpdate();
+  } else {
+    exPin.style.height = '';
+    worksEl.style.transform = '';
+    exOnSwipe();
+  }
+}
+function exOnSwipe() {
+  if (exDesktop()) return;
+  const i = Math.round(exWin.scrollLeft / exStep);
+  exBar.style.transform = `scaleX(${i / (EX_N - 1)})`;
+  exSetActive(i);
+}
+function exGo(i) {
+  i = Math.max(0, Math.min(EX_N - 1, i));
+  if (exDesktop()) scrollTo({ top: exPin.getBoundingClientRect().top + scrollY + i * exScrollStep + 1, behavior: reduced ? 'auto' : 'smooth' });
+  else exWin.scrollTo({ left: i * exStep, behavior: reduced ? 'auto' : 'smooth' });
+}
+addEventListener('scroll', exUpdate, { passive: true });
+exWin.addEventListener('scroll', exOnSwipe, { passive: true });
+addEventListener('resize', () => exLayout());
+$('#exPrev').addEventListener('click', () => exGo(exIdx - 1));
+$('#exNext').addEventListener('click', () => exGo(exIdx + 1));
+$('#exPlay').addEventListener('click', () => openViewer(WORKS[exIdx].id));
 worksEl.addEventListener('click', e => {
   const c = e.target.closest('.work');
-  if (c) openViewer(c.dataset.id);
+  if (!c) return;
+  const i = +c.dataset.i;
+  if (i === exIdx) openViewer(c.dataset.id); else exGo(i);
 });
-
-$$('[data-open]').forEach(b => b.addEventListener('click', () => {
-  openViewer(b.dataset.open, true);
-}));
 
 /* ---------------- viewer estilo Reels ---------------- */
 const viewer = $('#viewer');
@@ -276,6 +337,7 @@ function closeViewer(fromPop = false) {
   document.documentElement.style.overflow = '';
   pauseBackground(false);
   restartShowTimer();
+  exPlayActive();
   if (!fromPop && location.hash.startsWith('#v=')) history.back();
   lastFocus?.focus?.({ preventScroll: true });
 }
@@ -367,8 +429,14 @@ viewer.addEventListener('touchend', e => {
   }
 });
 
-/* liga a vitrine (depende do player já criado) */
+/* liga a vitrine e a galeria (dependem do player já criado) */
 setShow(0, true);
+exLayout();
+exSetActive(0, true);
+new IntersectionObserver(([en]) => {
+  exVisible = en.isIntersecting;
+  if (exVisible) exPlayActive(); else exCards.forEach(stopPreview);
+}, { threshold: 0, rootMargin: "-20% 0px -20% 0px" }).observe(exSec);
 new IntersectionObserver(([en]) => {
   showVisible = en.isIntersecting;
   if (showVisible && viewer.hidden) { showVideo.play().catch(() => {}); restartShowTimer(); }

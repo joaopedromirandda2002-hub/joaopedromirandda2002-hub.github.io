@@ -97,13 +97,28 @@
 </section>
 
 <!-- ===================== TRABALHOS ===================== -->
-<section class="section" id="trabalhos">
-  <div class="section-head">
-    <p class="seq">Exemplos</p>
-    <h2 class="h2 reveal">Alguns <em>exemplos</em></h2>
-    <p class="lead reveal">Um exemplo de cada formato que eu faço: Reels, motion, edits, cortes e mais. Passe o mouse para ver a prévia e clique para assistir com som.</p>
+<section class="ex" id="trabalhos" aria-label="Exemplos">
+  <div class="ex-pin" id="exPin">
+    <div class="ex-sticky">
+      <div class="ex-info">
+        <p class="seq">Exemplos</p>
+        <h2 class="h2">Alguns <em>exemplos</em></h2>
+        <div class="ex-active" aria-live="polite">
+          <p class="ex-count"><span id="exN">01</span> / <span id="exTotal">20</span> · <span id="exDur">0:00</span></p>
+          <p class="ex-name" id="exName">Reels</p>
+          <p class="ex-concept" id="exConcept"></p>
+        </div>
+        <div class="ex-ctrl">
+          <button class="ex-arrow" id="exPrev" type="button" aria-label="Exemplo anterior">←</button>
+          <button class="ex-arrow" id="exNext" type="button" aria-label="Próximo exemplo">→</button>
+          <button class="btn btn-light" id="exPlay" type="button"><span aria-hidden="true">▶</span> Assistir com som</button>
+        </div>
+        <p class="ex-hint" aria-hidden="true">Role a página para passar os exemplos</p>
+      </div>
+      <div class="ex-window" id="exWindow"><div class="works" id="works"></div></div>
+      <div class="ex-bar" aria-hidden="true"><span id="exBar"></span></div>
+    </div>
   </div>
-  <div class="works" id="works"></div>
 </section>
 
 <!-- ===================== MANIFESTO ===================== -->
@@ -151,7 +166,7 @@
 
   <ol class="steps">
     <li class="reveal"><span class="step-n">01</span><h3>Briefing</h3><p>Você me conta o objetivo, o público e o prazo. Se precisar, eu ajudo com a pauta e o roteiro.</p></li>
-    <li class="reveal"><span class="step-n">02</span><h3>Material</h3><p>Recebo os brutos pelo Drive ou WhatsApp, ou gravo com você em São José dos Campos e região.</p></li>
+    <li class="reveal"><span class="step-n">02</span><h3>Material</h3><p>Recebo os brutos pelo Drive, WeTransfer ou WhatsApp, do jeito que você gravou.</p></li>
     <li class="reveal"><span class="step-n">03</span><h3>Edição</h3><p>Corte com ritmo, legendas, trilha, efeitos sonoros, voz tratada e motion quando o vídeo pede.</p></li>
     <li class="reveal"><span class="step-n">04</span><h3>Ajustes e entrega</h3><p>Envio a prévia, ajusto o que for preciso e entrego no formato certo para cada rede.</p></li>
   </ol>
@@ -178,7 +193,7 @@
     <article class="tile reveal">
       <span class="tile-i">03</span>
       <h3>Social media completo</h3>
-      <p>Pauta, calendário, gravação, edição e postagem. Você cuida do negócio, eu cuido do perfil.</p>
+      <p>Pauta, calendário, roteiro, edição e postagem. Você grava, eu cuido do resto.</p>
     </article>
     <article class="tile reveal">
       <span class="tile-i">04</span>
@@ -192,8 +207,8 @@
     </article>
     <article class="tile tile-wide reveal">
       <span class="tile-i">06</span>
-      <h3>Captação em São José dos Campos e região</h3>
-      <p>Gravo eventos, depoimentos e bastidores com celular e estabilizador, já pensando na edição.</p>
+      <h3>Design para redes</h3>
+      <p>Capas, thumbnails, carrosséis e posts com a mesma identidade dos vídeos, para o perfil inteiro conversar.</p>
     </article>
   </div>
 
@@ -307,7 +322,7 @@
       <ul>
         <li>Reels e stories toda semana</li>
         <li>Pautas e roteiros</li>
-        <li>Gravação em São José dos Campos e região</li>
+        <li>Capas e carrosséis no mesmo visual</li>
         <li>Relatório mensal de resultados</li>
       </ul>
       <a class="btn btn-ghost" data-plan="Social media completo" href="#contato">Pedir orçamento</a>
@@ -343,10 +358,10 @@
   </div>
   <div class="faq">
     <details class="reveal"><summary>Qual é o prazo de entrega?</summary><p>Depende da quantidade e da complexidade. Vídeos avulsos costumam sair em poucos dias; nos pacotes mensais, combinamos um calendário fixo. O prazo fica definido no orçamento.</p></details>
-    <details class="reveal"><summary>Como eu envio o material bruto?</summary><p>Pelo Google Drive, WeTransfer ou WhatsApp. Se preferir, eu gravo com você em São José dos Campos e região.</p></details>
+    <details class="reveal"><summary>Como eu envio o material bruto?</summary><p>Pelo Google Drive, WeTransfer ou WhatsApp. Se tiver dúvida na hora de gravar, eu passo um roteiro e dicas simples de enquadramento.</p></details>
     <details class="reveal"><summary>Posso pedir alterações?</summary><p>Pode. Todo vídeo tem rodada de ajustes inclusa antes da versão final.</p></details>
     <details class="reveal"><summary>Você emite nota fiscal?</summary><p>Sim. Sou MEI e emito nota fiscal para empresas, escolas e campanhas.</p></details>
-    <details class="reveal"><summary>Atende clientes de outras cidades?</summary><p>Sim. A edição é 100% remota e atendo o Brasil todo. A gravação presencial é em São José dos Campos e região.</p></details>
+    <details class="reveal"><summary>Atende clientes de outras cidades?</summary><p>Sim. O trabalho é 100% remoto e atendo o Brasil todo.</p></details>
     <details class="reveal"><summary>Edita vídeos em outros idiomas?</summary><p>Sim: português, inglês e espanhol, inclusive legendas.</p></details>
   </div>
 </section>
@@ -367,7 +382,7 @@
           <button type="button" class="chip">Motion design</button>
           <button type="button" class="chip">Social media completo</button>
           <button type="button" class="chip">Cortes de podcast</button>
-          <button type="button" class="chip">Gravação</button>
+          <button type="button" class="chip">Capas e design</button>
           <button type="button" class="chip">Outro</button>
         </div>
       </fieldset>
